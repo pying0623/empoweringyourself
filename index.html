@@ -151,11 +151,12 @@ musicBtn.addEventListener("click", function(){
 });
 function renderQuote(text){
   q.textContent = "";
-  var parts = text.match(/[^，；。！？]+[，；。！？]?/g) || [text];
+  var parts = text.match(/[^,，;；.。!！?？]+[,，;；.。!！?？]*\s*/g) || [text];
   parts.forEach(function(c){
     var sp = document.createElement("span");
-    sp.textContent = c;
+    sp.textContent = c.replace(/\s+$/, "");
     q.appendChild(sp);
+    if (/\s$/.test(c)) { q.appendChild(document.createTextNode(" ")); }
   });
 }
 sticker.addEventListener("click", function(){ sticker.muted = !sticker.muted; });
